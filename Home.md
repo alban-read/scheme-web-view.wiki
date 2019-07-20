@@ -2,6 +2,7 @@
 ### Examples
 
 #### Use Canvas
+You could drag and drop this onto the evaluation pane; or copy and paste.
 
 ```Scheme
 ;; example send 10 separate commands to draw the letter M.
