@@ -104,6 +104,8 @@ So I can conclude that sending messages; and using eval like this is faster and 
 
 I expect it would be possible to simulate the same behaviour in the web exec function; try to throttle every nth request or something like that; or run a timer and throttle every n ms; but why worry; this second approach already works well.
 
+The two functions are slightly different; the browser is waiting for messages; whereas the other function does not need an event handler; and it also triggers a completion callback; you would need to code a message back with this approach.
+
 Interesting.
 
 In any event this is an interactivity improvement all around.
