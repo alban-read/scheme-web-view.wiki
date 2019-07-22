@@ -119,6 +119,8 @@ A handler is created to process the events.
         }
     }
 ```
+On the JavaScript side the handler is simple; and could be more efficient.
+
 
 In the host application in the C++ code; a comms channel talks to the web view control and to the scheme engine. This is implemented as an asynchronous handler.
 
@@ -252,6 +254,13 @@ On the scheme side a handler processes API calls like so.
 (vector-set! api-calls 6 api-call-save-evaluator-text)
 
 ```
+
+In scheme there is a vector of functions that are set initially to return an undefined option; and get redefined over time as more api calls are added.
+
+The api number is the index to the vector; the api call function looks up the function in the vector then calls it.
+I am thinking of this as a sort of software interrupt.
+
+I imagine that as the application grows and has more views; there will be more API calls centrally than there are in each individual view; so being efficient centrally (on the scheme side) is more important.
 
 ### So the API is text based and simple.
 
