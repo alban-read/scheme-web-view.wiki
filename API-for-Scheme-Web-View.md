@@ -221,16 +221,7 @@ On the scheme side a handler processes API calls like so.
           (if (procedure? f) (apply f (list n s1 )))))))
 
 
-(define api-call-get-transcript
-  (lambda (n s1 )
-    (apply string-append 
-      (cons ";;; transcript\n" (reverse transcript)))))
-
-
-(define message-response-get-transcript 
- (lambda ()
-   (apply string-append 
-      (cons "::transcript_reply:" (reverse transcript)))))
+...
 
 
 (vector-set! api-calls 1 api-call-get-transcript)
