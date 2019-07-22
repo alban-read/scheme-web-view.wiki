@@ -49,13 +49,16 @@ Now the scheme display function can send this message
     (set! transcript (cons x transcript))))
 ```
 The web message has been added to the transcript 0 function; so as well as keeping a transcript in total we send the latest displayed item to the transcript with a message.
-If you have a function that displays a lot of text; this different behaviour becomes apparent.
+
+The whole transcript is still useful; when the browser changes view; the transcript can be restored.
+
+If you have a function that displays a lot of text; this different behaviour becomes apparent; it seems more interactive.
 
 ---
 ### Adding a web-eval function
-Now we have an post message function to send api calls to the JavaScript event handler; the question becomes why not use this to also execute JavaScript commands.
+Now we have an post message function to send api calls to the JavaScript event handler; the question becomes why not use this to also execute our JavaScript commands.
 
-We have the web-exec function; discussed elsewhere and one of the challenges was; that function blocks the browser event loop; lets add a new function as a message; and see what happens.
+We have the web-exec function; discussed elsewhere; that function did block the browser event loop; lets add a new function as a message; and see what happens.
 
 In Scheme this is simply another message.
 
@@ -94,10 +97,10 @@ To test I just replace web-exec with the new soft coded web-eval.
 And remarkably; the slow tree drawing is now fast; while the browser still does not die.
 It is odd how it runs; there is a burst of activity; a UI update; a burst of activity and so on; as if the requests are being handled in chunks.
 
-Previously with web-exec; before I added the function to keep the event loop running (which throttles it) the web view control would hang and white out; if I sent 1000 draw line instructions.
+Previously with web-exec; before I added a function to keep the event loop running (which throttles and slows down the requests as a side effect) the web view control would hang and white out; if I sent 1000 draw line instructions.
 The web-eval function does not hang; with 1000, 10000 or apparently ever.
 
-So I can conclude that sending messages; and using eval like this is faster and better; as the event handler stays responsive.
+So I can conclude that sending messages; and using eval like this is faster and better; as the event handler stays responsive by itself; then you start wondering about how to simulate the same behaviour in web exec; throttle every nth request or something like that; or run a time; but why worry.
 
 Interesting.
 
