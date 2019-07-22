@@ -187,9 +187,21 @@ The slow drawing is a nice effect; but if you wanted speed; you could draw the o
 
 That displays the same tree pattern all at once; by sending one long command to the browser.
 
+
+Another way to speed this up is to modify draw-line.
+```Scheme
+(define draw-line
+  (lambda (x y x1 y1 w)
+	(let ([cmd (format (string-append
+      "draw_line ( ~s, ~s, ~s, ~s, ~s)")
+      x y x1 y1 w)])
+      (web-eval cmd ))))
+```
+If you use web-eval rather than web-exec it will be much quicker; although chunkier.
+
+One of the good things about drawings; is they do let you visually see the difference between different message channels.
+
 ------
-
-
 
 **Display things on the transcript** pane
 
@@ -213,7 +225,7 @@ That displays the same tree pattern all at once; by sending one long command to 
 
 This is an example of an un-scheme-like; imperative for loop; and a couple of simple output commands.  One nice thing about the **display** procedure is that it does attempt to display whatever object you give it.
 
-The transcript presently collects up all the output; that output is only requested by the browser after the whole evaluation has finished.  This will be changed soon to use the communications channel to do an update when the display command runs.
+The transcript presently collects up all the output; and also posts it to the control using a message; so the output starts to appear before the function finishes; a bit hard to spot here; but easy to test.
 
 A less primitive way to format output is to use the format statement; which is based on the one from common lisp.
 
