@@ -100,7 +100,9 @@ It is odd how it runs; there is a burst of activity; a UI update; a burst of act
 Previously with web-exec; before I added a function to keep the event loop running (which throttles and slows down the requests as a side effect) the web view control would hang and white out; if I sent 1000 draw line instructions.
 The web-eval function does not hang; with 1000, 10000 or apparently ever.
 
-So I can conclude that sending messages; and using eval like this is faster and better; as the event handler stays responsive by itself; then you start wondering about how to simulate the same behaviour in web exec; throttle every nth request or something like that; or run a time; but why worry.
+So I can conclude that sending messages; and using eval like this is faster and better; as the event handler stays responsive by itself.
+
+I expect it would be possible to simulate the same behaviour in the web exec function; try to throttle every nth request or something like that; or run a timer and throttle every n ms; but why worry; this second approach already works well.
 
 Interesting.
 
