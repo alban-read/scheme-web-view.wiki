@@ -72,13 +72,7 @@ A handler is created to process the events.
 
         var text = event.data;
 
-        // evaluator
-        var eval_reply = "::eval_reply:";
-        if (text.indexOf(eval_reply) !== -1) {
-            console.log("eval reply", event);
-            result_editor.setValue(text.slice(eval_reply.length));
-            gettranscript();
-        }
+        ...
 
         // api calls.
         var api_reply = "::api_reply:";
@@ -152,26 +146,7 @@ web_view_window->
             }
             try
             {
-                // may be an eval message..
-                const char* eval_cmd = "::eval:";
-                if (text.rfind(eval_cmd, 0) == 0) {
-
-                    // we are going to try and evaluate the message from the browser.
-                    const auto scheme_string = 
-                        CALL1("eval->string",
-                              Sstring(text.c_str()+strlen(eval_cmd)));
-                    std::string result;
-                    if (scheme_string != Snil && Sstringp(scheme_string))
-                    {
-                        result = Assoc::Sstring_to_charptr(scheme_string);
-                    }
-                    std::wstring response;
-                    if (result.rfind("::", 0) == std::string::npos)
-                        response = L"::eval_reply:";
-                    response += s2_ws(result);
-                    webview->PostWebMessageAsString(response.c_str());
-                    return S_OK;
-                }
+                 ...
 
                 // may be an api message..
                 const char* api_cmd = "::api:";
@@ -212,10 +187,7 @@ web_view_window->
             return S_OK;
         }).Get(), &token);
 
-// get this thing on its way
-web_view_window->Navigate(navigate_first.c_str());
-return S_OK;
-}).Get());
+
 ```
 
 A message comes in from the browser; the scheme api handler is called; and the response is returned to the browser.
