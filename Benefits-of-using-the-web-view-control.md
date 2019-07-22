@@ -1,11 +1,11 @@
 ### Benefits and Disadvantages of using the web view control 
 
-##Compared to writing a desktop app.
+## Compared to writing a desktop app.
 I have written an extremely similar application previously as a desktop C++ application.
 The benefits of using a browser for the user interface seem clear from that experience.
 Firing JavaScript at a canvas is less work; than embedding GDI+ commands into a C++ application; to get the same effect.
 
-##Compared to a web server
+## Compared to a web server
 A key question is: what are the benefits of embedding the web view control in your application; rather than just using a local embedded web server.
 
 Are there functional or performance benefits; what are the disadvantages.
