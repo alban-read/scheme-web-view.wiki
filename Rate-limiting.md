@@ -6,7 +6,7 @@ Normally a browser is talking to a remote server; there is some latency to be ex
 
 Typically a browser handles many requests; but not for example 10,000 in a short period of time.
 
-Typically a browser does complete some some significant work; per request.
+Typically a browser does complete some significant work; per request.
 
 Generally I find when working with browser technology do not go against the flow.
 
