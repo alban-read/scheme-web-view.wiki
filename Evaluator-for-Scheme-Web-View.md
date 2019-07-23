@@ -88,6 +88,24 @@ if (text.indexOf(eval_reply) !== -1) {
 
 All it needs to do is display the result.
 
+-----
+On the scheme side we can use the web-message function to make the response separate from the request.
+
+This improves interactivity; and is more important when we have scheme evaluating expressions off the UI thread.
+
+Assume web-message exists this becomes:-
+
+```Scheme
+;; eval and post back result.
+(define eval->string-post-back 
+ (lambda (x) 
+   (web-message (string-append "::eval_reply:" (eval->string x)))))
+```
+
+Evaluate and post back results.
+
+Now the browser need not wait for the results; they will arrive some time in the future.
+
 ------
 
 Notes:
