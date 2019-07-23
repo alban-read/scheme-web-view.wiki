@@ -25,7 +25,8 @@ This gets handled in the windows message loop
 	// post from another thread	
 	case WM_USER + 501: //lparam contains wide message to browser.
 	{
-		web_view_window->PostWebMessageAsString(reinterpret_cast<wchar_t*>(lParam));
+		web_view_window->
+                  PostWebMessageAsString(reinterpret_cast<wchar_t*>(lParam));
 		return 0;
 	}
 
