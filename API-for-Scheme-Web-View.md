@@ -1,12 +1,14 @@
 ### Scheme Web View simple API  
 
-Between the web view and the host is a communications protocol.
-
-This is presently used as follows; this is the simpler way of doing things; and may get more complicated over time; stuff generally does. 
+Between the web view and the host is a simple communications protocol.
 
 #### Implementation 
 
 Generally a message is a request from the Web View JavaScript.
+
+Messages are sent in either direction; they are not function calls; there is not automatic response.
+
+A typical pattern simulates a function call from the browser to scheme.
 
 **Request:** Web View Control ->  Host -> Scheme
 
@@ -122,7 +124,8 @@ A handler is created to process the events.
 On the JavaScript side the handler is simple; and could be more efficient.
 
 
-In the host application in the C++ code; a comms channel talks to the web view control and to the scheme engine. This is implemented as an asynchronous handler.
+In the host application in the C++ code; a comms channel talks to the web view control and to the scheme engine. This is implemented as an asynchronous handler. 
+It is here that the request and reply are being linked together around the scheme function call.
 
 ```C++
 // messages between web view 2 and scheme app
