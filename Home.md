@@ -16,4 +16,6 @@ There are various pages here on the Wiki detailing how this works.
 
 [Licenses](https://github.com/alban-read/scheme-web-view/wiki/Evaluator-on-its-own-thread)
 
+[Examples](https://github.com/alban-read/scheme-web-view/wiki/Usage-Examples)
+
 [More Simple Examples](https://github.com/alban-read/scheme-web-view/wiki/More-simple-examples)
