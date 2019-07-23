@@ -6,7 +6,7 @@ Between the web view and the host is a simple communications protocol.
 
 Generally a message is a request from the Web View JavaScript.
 
-Messages are sent in either direction; they are not function calls; there is not automatic response.
+Messages are sent in either direction; messages are not function calls; there is not an automatic synchronous response.
 
 A typical pattern simulates a function call from the browser to scheme.
 
@@ -34,7 +34,7 @@ Response from Scheme
       (cons ";;; transcript\n" (reverse transcript)))))
 ```
 
-This is a text protocol:  Every call has an API number that routes it to a function in the Scheme side; via a vector of functions.
+Every api call has an API number that routes it to a function in the Scheme side; via a vector of functions.
 
 A request looks like this.
 
@@ -48,7 +48,7 @@ A Reply looks like this.
 ::api_reply:n:optional text follows on...
 ```
 
-So far the number and a single value is being used.
+So far the call number and a single value is being used.
 
 The api functions all check; strip and or add the prefix codes.
 
@@ -58,7 +58,7 @@ The api functions all check; strip and or add the prefix codes.
 
 In the JavaScript pages.
 
-A listener is created.
+A listener is created for messages.
 
 ```JavaScript
        window.chrome.webview.addEventListener('message',
@@ -124,8 +124,10 @@ A handler is created to process the events.
 On the JavaScript side the handler is simple; and could be more efficient.
 
 
-In the host application in the C++ code; a comms channel talks to the web view control and to the scheme engine. This is implemented as an asynchronous handler. 
-It is here that the request and reply are being linked together around the scheme function call.
+In the host application in the C++ code; the message channel talks to the web view control and to the scheme engine. This is implemented as an asynchronous handler. 
+It is here that the request and reply for api calls are being linked together around the scheme function call.
+
+This is possibly a mistake; and could be changed so that the two are not linked like this; this was a simple way to get going.
 
 ```C++
 // messages between web view 2 and scheme app
@@ -267,13 +269,13 @@ I imagine that as the application grows and has more views; there will be more A
 
 ### So the API is text based and simple.
 
-Thoughts for making it more complicated include; encoding the values as JSON; and mapping them to and from scheme association lists. Implementing the API call into scheme as a foreign callable function rather than calling it by name.
+Thoughts for making it more complicated include; encoding values as JSON; and mapping them to and from scheme association lists. Implementing the API call into scheme as a foreign callable function rather than calling it by name.
 
 Although the Host to Scheme connection could be made less textual; more binary and more structured; I suspect host to web view control might still be text; need to check into what PostWebMessageAsJSON really means.
 
 Already disappointed that PostWebMessageAsString does not seem to post between threads.
 
-
+Scheme can post a message to the web view control as well.
 
 
 
