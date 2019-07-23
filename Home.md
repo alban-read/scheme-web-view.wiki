@@ -1,3 +1,5 @@
 ## Scheme-web-view Wiki
 
-There are various pages here detailing how this works. 
+Provides a friendly user interface for scheme interaction.
+
+There are various pages here on the Wiki detailing how this works. 
