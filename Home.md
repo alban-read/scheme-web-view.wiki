@@ -12,3 +12,4 @@ There are various pages here on the Wiki detailing how this works.
 
 [Evaluator](https://github.com/alban-read/scheme-web-view/wiki/Evaluator-for-Scheme-Web-View)
 
+[Evaluator on own thread](https://github.com/alban-read/scheme-web-view/wiki/Evaluator-on-its-own-thread)
