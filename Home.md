@@ -19,3 +19,7 @@ There are various pages here on the Wiki detailing how this works.
 [Examples](https://github.com/alban-read/scheme-web-view/wiki/Usage-Examples)
 
 [More Simple Examples](https://github.com/alban-read/scheme-web-view/wiki/More-simple-examples)
+
+[Messages](https://github.com/alban-read/scheme-web-view/wiki/Post-messages-from-scheme;-add-web-eval-function)
+
+
