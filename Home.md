@@ -9,3 +9,6 @@ There are various pages here on the Wiki detailing how this works.
 [Benefits of Web View](https://github.com/alban-read/scheme-web-view/wiki/Benefits-of-using-the-web-view-control)
 
 [Challenges](https://github.com/alban-read/scheme-web-view/wiki/Challenges)
+
+[Evaluator](https://github.com/alban-read/scheme-web-view/wiki/Evaluator-for-Scheme-Web-View)
+
