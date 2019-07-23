@@ -4,7 +4,17 @@
 
 Normally a browser is talking to a remote server; there is some latency to be expected.
 
-The web view control is typically talking to another thread in the same program.
+Typically a browser handles many requests; but not for example 10,000 in a short period of time.
+
+Typically a browser does complete some some significant work; per request.
+
+Generally I find when working with browser technology do not go against the flow.
+
+For fast performance; make each request do more work; the web view is programmable.
+---
+
+
+This web view control is typically talking to another thread in the same program.
 
 The latency is non existent; the web control needs time to do things; like redraw the display.
 
