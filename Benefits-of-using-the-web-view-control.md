@@ -22,7 +22,10 @@ None the less; the application still feels more responsive with the event listen
 
 ### Functionality
 I think functionality remains exactly the same; API calls implemented using the communications channel; can be equally implemented as conventional web requests.
-The Web Exec function can be implemented using eval.
+The Web Exec function might be implemented using eval. 
+
+It looks like the Web Exec function is more like loading a script; than running eval inside a script.
+And also the Web Exec function does seem to work across threads.
 
 ### Code Size and complexity
 No real difference I can see between a web server and a web control.
