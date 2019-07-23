@@ -3,3 +3,5 @@
 Provides a friendly user interface for scheme interaction.
 
 There are various pages here on the Wiki detailing how this works. 
+
+[API ](https://github.com/alban-read/scheme-web-view/wiki/API-for-Scheme-Web-View)
