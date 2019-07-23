@@ -7,3 +7,5 @@ There are various pages here on the Wiki detailing how this works.
 [API ](https://github.com/alban-read/scheme-web-view/wiki/API-for-Scheme-Web-View)
 
 [Benefits of Web View](https://github.com/alban-read/scheme-web-view/wiki/Benefits-of-using-the-web-view-control)
+
+[Challenges](https://github.com/alban-read/scheme-web-view/wiki/Challenges)
