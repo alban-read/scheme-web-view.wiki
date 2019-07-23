@@ -9,7 +9,7 @@ This change makes it possible to send those messages in from another thread; we 
 
 The change to scheme post message in C++ adds some indirection.
  
-C++```
+```C++
 // post back in; from any thread.
 ptr scheme_post_message(const char* msg) {
 	if (web_view_window == nullptr) return Snil;
@@ -37,7 +37,7 @@ No change is needed in Scheme or JavaScript.
 ---
 The next change is to update our eval message so that it now starts a new thread.
 
-C++```
+```C++
         ...
         // may be an eval message..
 	const char* eval_cmd = "::eval:";
