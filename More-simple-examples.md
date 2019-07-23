@@ -19,7 +19,8 @@ Coloured lines
 (define draw-line
   (lambda (x y x1 y1 w)
     (let ([cmd (format
-                 (string-append "draw_line ( ~s, ~s, ~s, ~s, ~s)") x y x1
+                 (string-append "draw_line ( ~s, ~s, ~s, ~s, ~s)") 
+x y x1
                  y1 w)])
       (web-eval cmd))))
 ;;
