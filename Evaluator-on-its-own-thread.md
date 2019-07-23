@@ -101,7 +101,7 @@ This behaves the same as before; however it has the effect that scheme evaluatio
 
 It is easy to see the behaviour when you do repeated calls to the slow version of draw tree; the tree is drawn repeatedly while control keeps returning back to the web control; allowing you to invoke the function again.
 
-With multiple threads you need to thing carefully about the lifetime of the command string.
+With multiple threads you need to think carefully about the lifetime of the command string.
 
 
 
