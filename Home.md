@@ -1,5 +1,7 @@
 ## Scheme-web-view Wiki
 
+---
+
 Provides a friendly user interface for scheme interaction.
 
 There are various pages here on the Wiki detailing how this works. 
@@ -22,4 +24,6 @@ There are various pages here on the Wiki detailing how this works.
 
 [Messages](https://github.com/alban-read/scheme-web-view/wiki/Post-messages-from-scheme;-add-web-eval-function)
 
+[Rate Limiting](https://github.com/alban-read/scheme-web-view/wiki/Rate-limiting)
 
+---
