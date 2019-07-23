@@ -13,7 +13,7 @@ WebView2Loader  - Loads the Edge web view control.
 
 SchemeWebView   - the application
 
-Binary compressed files.
+Binary compressed files used to create scheme
 
 boot\petite.boot
 boot\scheme.boot
@@ -27,6 +27,7 @@ scripts\startup.js  - the startup.js file
 
 
 docs\Editor.html                - the text panes editor view
+
 docs\EditorLayoutImage.html     - the image editor view
 
 ---
