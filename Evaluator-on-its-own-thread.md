@@ -9,7 +9,7 @@ This change makes it possible to send those messages in from another thread; we 
 
 The change to scheme post message in C++ adds some indirection.
  
-```C++
+C++```
 // post back in; from any thread.
 ptr scheme_post_message(const char* msg) {
 	if (web_view_window == nullptr) return Snil;
