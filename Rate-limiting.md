@@ -10,7 +10,8 @@ Typically a browser does complete some some significant work; per request.
 
 Generally I find when working with browser technology do not go against the flow.
 
-For fast performance; make each request do more work; the web view is programmable.
+For faster performance; make each request do more work; remember that the web view is programmable.
+
 ---
 
 
