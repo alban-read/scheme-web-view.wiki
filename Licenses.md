@@ -3,6 +3,8 @@
 
 This work is a an original composition of open source software; as such this is open source under a dual; Apache or MIT License.
 
+The licenses below include software and assets I am using; or that I intend to use in the near future.
+
 -----------
 
 
