@@ -10,35 +10,31 @@ There is code for the UI written in JavaScript and HTML; there is the unmodified
 
 #### Threading
 
-The threading model; this is all presently very single threaded; with time sharing between the
+The web view control and all callbacks run on the user interface thread; so that is a single thread.
 
-browsers event loop and the scheme engine.
+The scheme engine will run in one thread; but potentially a different background thread to the web view control.
 
-The browser will only update; if we speak to it on the UI thread; (like the rest of the Windows GUI); this means that if it was running off the UI thread the scheme engine would need to post messages back via the windows message loop; which is ugly.
+The browser will only update; if we speak to it from the UI thread; (like the rest of the Windows GUI).
+The scheme engine assumes it may be on another thread and posts messages back via the windows message loop; which is ugly.
+The single threaded version of scheme is used; so only one thread is active in scheme at any time; under some circumstances calls to scheme will queue in the background.
 
-The browser posts a message to the hosting C application; and seems to then wait for a response.
+I can not get multi-threaded scheme to work at all yet.
 
-The response could probably just be "ok"; and the real response would follow later asynchronously as an entirely new message.
+Simply swapping single threaded scheme for multi-threaded in this app causes a vast number of crashes; even if everything between the host and scheme is wrapped in activate and deactivate thread calls.
 
-That would allow the scheme engine to have its own threads which would be an improvement; nice to use more than one core.
-
-On a similar topic; I can not get multi-threaded scheme to work at all yet.
-
-Simply swapping single threaded scheme for multithreaded in this app causes a vast number of crashes; even if everything between the host and scheme is wrapped in activate and deactivate thread calls.
-
-Scheme foreign callable; again having trouble getting that to work at all; following the pattern of locking the scheme objects; sending the address to the host and having the host call it back; tends to result in an interesting crash; so for the moment; the calls to scheme are made by name; not by function pointer; and the values passed in have to be scheme objects; not strings.
+Scheme foreign callable; is a call by function pointer mechanism; again I am having trouble getting that to work at all; following the pattern of locking the scheme objects; sending the address to the host and having the host call it back; tends to result in a fatal crash; so for the moment; the calls to scheme are made by name; not by function pointer; and the values passed in have to be scheme objects; not strings.
 
 It is interesting that the web control can spin up multiple windows; that may even (not sure) run in separate processes.  There is some potential concurrency there.
 
 #### Textual messages
 
-The communications between the hosting application and the control appears to be mainly textual. Which is a reasonable starting point.
+The communications between the hosting application and the control appears to be mainly textual. Which is a reasonable starting point. You get a chance of simple text; or JSON; as in simple text in JSON format; there is no way to send binary data in a message.
+ 
+As an example; we send JavaScript text from the host to the web view control for it to evaluate and execute.
 
-For example; we send JavaScript text from the host to the web view control for it to evaluate and execute.
+I am not seeing an interface that allows us to call a function in the web view control; while providing parameters; it seems we are talking to the browser at the moment; but not to the V8 JavaScript engine in the browser directly. There may be a way of doing this; I have not read about yet.
 
-I am not seeing an interface that allows us to call a function in the web view control; while providing binary parameters; it seems we are talking to the browser at the moment; but not to the V8 JavaScript engine in the browser directly. There may be a way of doing this; I have not read about yet.
-
-The older browser control based on IE8..11 did allow a function to be called in the browser.
+The older browser control based on IE8..11 did allow a function to be called in the browser; did allow parameters to be more than strings.
 
 #### Many Languages
 
