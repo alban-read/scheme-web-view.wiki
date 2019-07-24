@@ -1,5 +1,12 @@
 ### Benefits and Disadvantages of using the web view control 
 
+## Compared to embedding entire browser
+
+* Easier to use; simple interface provided by vendor
+
+* Minimal Scheme App is only a few megabytes in size; not 50; since O/S control is used.
+
+
 ## Compared to writing a desktop app.
 I have written an extremely similar application previously as a desktop C++ application.
 The benefits of using a browser for the user interface seem clear from that experience.
