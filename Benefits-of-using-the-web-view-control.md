@@ -29,7 +29,7 @@ None the less; the application still feels more responsive with the event listen
 
 ### Functionality
 I think functionality remains exactly the same; API calls implemented using the communications channel; can be equally implemented as conventional web requests.
-The Web Exec function might be implemented using eval. 
+The Web Exec function might be implemented using eval and normal JavaScript files.
 
 It looks like the Web Exec function is more like loading a script; than running eval inside a script.
 And also the Web Exec function does seem to work across threads.
