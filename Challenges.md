@@ -28,7 +28,7 @@ It is interesting that the web control can spin up multiple windows; that may ev
 
 #### Textual messages
 
-The communications between the hosting application and the control appears to be mainly textual. Which is a reasonable starting point. You get a chance of simple text; or JSON; as in simple text in JSON format; there is no way to send binary data in a message.
+The communications between the hosting application and the control appears to be mainly textual. Which is a reasonable starting point. You get a chance of simple text; or JSON; as in simple text in JSON format; there is no way to send binary data in a message. 
  
 As an example; we send JavaScript text from the host to the web view control for it to evaluate and execute.
 
