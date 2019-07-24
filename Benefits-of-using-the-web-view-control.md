@@ -21,9 +21,9 @@ Are there functional or performance benefits; what are the disadvantages.
 Clearly if you write your JavaScript to work directly in the web view control; it no longer functions remotely, you can not run the app in a standard browser; so that is a feature you lose.
 
 ### Performance
-Posting messages over a communications channel; might be faster; except that posting them at a high rate; overwhelms the browser event queue; so you need to add a delay. (It turns out that while web-exec needs a delay; the messages do not need one; so they really are faster.)
+Posting messages over a communications channel; might be faster; except that posting them at a high rate; overwhelms the browser event queue; so you need to add a delay. The messages need to be throttled.  
 
-Using a local web server; I see a few milliseconds for the network connection; and I have  had to add a delay of a few milliseconds to the communications channel.
+Using a local web server; I see a few milliseconds for the network connection; and I have  had to add a delay of a few milliseconds to the communications channel in each direction.
 
 None the less; the application still feels more responsive with the event listener than it did with the web requests; hard to measure but the individual requests round trip latency is probably a lot lower; even if the request rate is not higher.
 
