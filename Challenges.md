@@ -82,3 +82,5 @@ The views are all zoomable; which is helpful if you need larger text; CSS stylin
 
 This is also an area of expertise knowledge and skill.
 
+As an example the browser control can also read the text out.
+
