@@ -28,7 +28,8 @@ In the C++ code there are various places; where a delay that keeps the event loo
 ## In scripts
 
 ```Scheme
-(dotimes 10
+(dotimes
+  10
   (sleep 25)
   (dotimes
     100
