@@ -31,7 +31,7 @@ Posting messages over a communications channel; might be faster; except that pos
 
 Using a local web server; I see a few milliseconds for the network connection; and I have  had to add a delay of a few milliseconds to the communications channel in each direction.
 
-None the less; the application still feels more responsive with the event listener than it did with the web requests; hard to measure but the individual requests round trip latency is probably a lot lower; even if the request rate is not higher.
+I have added the option to use server side events; in addition to the web view control post message channel; and they seem better when it comes to not blocking the event loop of the web control. This is a choice you can switch between them in the scheme base.ss code.
 
 ### Functionality
 I think functionality remains exactly the same; API calls implemented using the communications channel; can be equally implemented as conventional web requests.
