@@ -24,4 +24,16 @@ Hammering the web control with messages; using any mechanism; deprives it of tim
 To counter that; some rate limiting needs to be introduced.
 In the C++ code there are various places; where a delay that keeps the event loop active; is deliberately introduced.
 
+----
+## In scripts
 
+```Scheme
+(dotimes 10
+  (sleep 25)
+  (dotimes
+    100
+    (web-eval
+      "ctx.strokeStyle = '#'+((1<<24)*Math.random()|0).toString(16);")
+    (draw-line (random 1000) (random 1000) (random 1000)
+      (random 1000) (random 12))))
+```
