@@ -21,6 +21,9 @@ The desktop application is essentially more efficient; there is a huge additiona
 ## Compared to a web server
 A key question is: what are the benefits of embedding the web view control in your application; rather than just using a local embedded web server.
 
+You can compare the application with and without the web view control the serveronly exe file; just runs the web server.
+You have to use a browser to navigate to it; and you need to use web browser friendly scripts; so use webeditor.html for example.
+
 Are there functional or performance benefits; what are the disadvantages.
 
 ### Disadvantages
