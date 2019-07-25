@@ -38,3 +38,4 @@ In the C++ code there are various places; where a delay that keeps the event loo
     (draw-line (random 1000) (random 1000) (random 1000)
       (random 1000) (random 12))))
 ```
+Lets the scheme code; also adjust the time given to the event loop; between calls.
