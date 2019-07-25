@@ -76,11 +76,12 @@ Above and beyond the strings there are no doubt other issues with character sets
 
 ### Accessibility
 
-The browser control *presumably* has all the necessary features for that.
+The browser control *presumably* has all the necessary technology features for that.
+
+As an example the browser control can also read the text out.
 
 The views are all zoomable; which is helpful if you need larger text; CSS styling is flexible.
 
-This is also an area of expertise knowledge and skill.
+Technology is not sufficient; this is also an area of expertise knowledge and skill.
 
-As an example the browser control can also read the text out.
 
