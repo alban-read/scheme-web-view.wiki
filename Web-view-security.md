@@ -2,7 +2,8 @@
 
 There is security advice on the Microsoft web site that needs to be considered.
 
-For example they recommend you when handling messages you check the source uri.
+For example they recommend you check messages originate from your source uri.
+
 
  
  
