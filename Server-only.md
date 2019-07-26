@@ -17,3 +17,7 @@ The server side communications can only use server side events.
 Although this is not a problem.
 
 ![Server only picture; with chrome.](https://github.com/alban-read/scheme-web-view/blob/master/assets/Server.png)
+
+---
+
+The application running without a web view control; useful for remote operation; or where the web view control is unavailable.
