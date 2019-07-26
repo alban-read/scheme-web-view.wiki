@@ -4,7 +4,7 @@ The server only version; binds scheme to the web server; but does not include th
 
 In this case a small server window opens.
 
-* You then browse to it using your local web browser; which is hopefully a modern edge or chrome.
+* You then browse to it using your local web browser; which is hopefully a modern version of edge or chrome.
 
 * This is more portable; while the new web view control is not available.
 
@@ -20,4 +20,4 @@ Although this is not a problem.
 
 ---
 
-The application running without a web view control; useful for remote operation; or where the web view control is unavailable.
+The application running without a web view control; useful where the web view control is unavailable.
