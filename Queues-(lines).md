@@ -27,7 +27,7 @@ A process monitors the message queue; and if messages are available sends them d
 
 The postmessageasstring channel overwhelms the browser; so is not used presently.
 
-The server events channel is more natural and does not crash the control even of hundreds of thousands of messages are sent across it.
+The server events channel is more natural and does not crash the control even if hundreds of thousands of messages are sent across it. (I do have a fast computer; your mileage may vary) but the concept remains.  We can send lots of messages without the control dying.
 
 The size of the pending message queue; is the argument y in the display in the window title (x.y) and is typically the larger number.
 
