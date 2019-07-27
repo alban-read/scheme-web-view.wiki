@@ -12,6 +12,7 @@ Drawing random lines is not a great achievement but it is useful for testing upd
 
 In the web view; each line (in this case is a being posted as a message for JavaScript to evaluate); in the win32 app; the draw line function is a native call to the GDI+; working on a bitmap; however the bitmap display is only updated with the show command. 
 
-Neither application updates the 'canvas' in anything like real time; they are reasonably equivalent.
+Now that I am getting more familiar with ways of messaging the web view; and because the web view and browser generally can use hardware acceleration; I think the poor old GDI+ bitmaps are being left in the dust.
+
 
 
