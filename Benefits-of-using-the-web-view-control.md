@@ -21,31 +21,34 @@ The desktop application is essentially more efficient; there is a huge additiona
 ## Compared to a web server
 A key question is: what are the benefits of embedding the web view control in your application; rather than just using a local embedded web server.
 
-You can compare the application with and without the web view control the serveronly exe file; just runs the web server.
-You have to use a browser to navigate to it; and you need to use web browser friendly scripts; so use webeditor.html for example.
+There is a sister repo that uses a web server; and a regular browser; so you can compare the two.
 
-Are there functional or performance benefits; what are the disadvantages.
+The web view control integration is a nicer user experience; but of course it is a preview; and I have to use the straight server approach with older versions of windows 10.
+
+ 
+
+## Are there functional or performance benefits; what are the disadvantages?
 
 ### Disadvantages
-Clearly if you write your JavaScript to work directly inside the web view control; it no longer functions remotely, you can not run the app in a standard browser; so that is a feature you lose.
+Clearly if you write your JavaScript to work directly inside the web view control; it no longer functions with any browser, you can not run the app in a standard browser; so that is the feature you lose.
 
 ### Performance
-Posting messages over a communications channel; might be faster; except that posting them at a high rate; overwhelms the browser event queue; so you need to add a delay. The messages need to be throttled. For example by adding sleep statements to scripts.  
+Posting messages over a communications channel; might be faster; except that posting them at a high rate; overwhelms the views event queue; so you need to add a delay. The messages need to be throttled. For example by adding sleep statements to scripts.  
 
 Using a local web server; I see a few milliseconds for the network connection; and I have  had to add a delay of a few milliseconds to the communications channel in each direction.
 
-I have added the option to use server side events; in addition to the web view control post message channel; and they seem better when it comes to not blocking the event loop of the web control. This is a choice you can switch between them in the scheme base.ss code.
+I have added the option to use server side events; in addition to the web view control post message channel; and they _seem better_ when it comes to not blocking the event loop of the web control. This is a _choice_ you can switch between them in the scheme base.ss code.
 
 ### Functionality
-I think functionality remains exactly the same; API calls implemented using the communications channel; can be equally implemented as conventional web requests.
+I think functionality remains the same; API calls implemented using the communications channel; can be equally implemented as conventional web requests.
 The Web Exec function might be implemented using eval and normal JavaScript files.
 
-It looks like the Web Exec function is more like loading a script; than running eval inside a script.
+It looks like the Web Exec function is more like loading a script; than it is like running eval inside a script.
 And also the Web Exec function does seem to work across threads.
 
 ### Code Size and complexity
-No real difference I can see between a web server and a web control.
 
+No real difference I can see between web server only and the web control in complexity.
  
 
 
