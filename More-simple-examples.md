@@ -1,6 +1,13 @@
-More examples
+### More examples
 
-Coloured lines
+## Coloured lines
+
+This rather simple function can truly hammer the web view; and overwhelm it.
+
+It is a good way to test messaging and look for memory leaks etc. 
+
+The art it produces is not (so far) deserving of any prizes.
+
 
 ```Scheme
 ;;
