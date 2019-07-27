@@ -6,8 +6,7 @@ Provides a friendly user interface for scheme interaction.
 
 The idea is; write your application in nice friendly scheme; and have it use the web view for its user interface.
 
-The first part of the application; is for writing and testing scheme functions; after that; since any JavaScript can be used; there are no real limits; holding you back; just add the applications pages and extend the API.
-
+The first part of the application; is for writing and testing your Scheme functions; after that; since any JavaScript can be used; there are no real limits; nothing is holding you back; just add your applications pages and extend the API.
 
 
 There are various pages here on the Wiki detailing how this works. 
