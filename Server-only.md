@@ -1,6 +1,8 @@
 ## Server only
 
-The server only version; binds scheme to the web server; but does not include the web browser control.
+A server only version; binds scheme to the web server; it does not include the web browser control.
+
+This is sufficiently different that I have create a new service repo; that contains it.
 
 In this case a small server window opens.
 
