@@ -32,7 +32,7 @@ The server events channel is more natural and does not crash the control even if
 
 The size of the pending message queue; is the argument y in the display in the window title (x.y) and is typically the larger number.
 
-Note: I am not suggesting it is a _good idea_ to send tens of thousands of messages rapidly to the browser; the same effect can probably be achieved by running a more complicated function in the JavaScript; however I do think that it needs to be possible.
+Note: I am not suggesting it is a _good idea_ to send tens of thousands of messages rapidly to the browser; the same effect can probably be achieved by running a more complicated function in the JavaScript; however I do think that it needs to be possible. The idea after all is to write code in scheme; and for that to use the web control.
 
 Since the messages are in a queue in the C++ application; the message queue can be drained by the cancellation message.
 
