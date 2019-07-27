@@ -13,6 +13,8 @@ The Window title displays (x.y) where x are the pending functions in the queue; 
 
 Cancellation; drains the queues of both tasks and messages and sets the cancellation flag to true; that tells the scheme script to stop.
 
+The reason this function is needed; is because you can not user <ctrl><c> as you would in a terminal; and you can not press escape as you would do in a win32 app. (You can press them; but they dont get through to the app; I guess the web view eats them.)
+
 ---
 #### Understanding cancellation.
 
