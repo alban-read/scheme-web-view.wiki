@@ -9,8 +9,9 @@ The second is that a cancellation function can drain the queues; so operations c
 
 There is a command queue; when the eval message is sent from the app; the text to evaluate is added to the queue of commands.
 
-If you issue commands; faster than they can complete; the queue will grow larger; this is the first number in brackets in the status displayed in the windows title bar.
+If you issue commands; faster than they can complete; this queue will grow larger; this is the first number in brackets in the status displayed in the windows title bar. If it starts getting large; you know you need to go away; drink a nice cup of tea; and come back later, either that or stop pressing the return key so fast.
 
+ 
 A thread is running that checks to see if there any commands to run; if there are pending commands; it runs one; and then checks again (only one command runs a time in the scheme engine.)
 
 If a user presses the cancellation button; the queue of pending commands is drained; the existing command continues running unless it is a loop or otherwise checks to see if it should cancel itself; in which case it stops.
