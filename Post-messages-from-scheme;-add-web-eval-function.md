@@ -1,8 +1,18 @@
-### Posting messages from scheme to web view
+### Posting messages from Scheme to web view
 
-There is a communications channel between the host and the web view control.
+Our scheme scripts; need to talk to the web view; and send it instructions; if it is to become our user interface.
 
-By exporting a function to scheme we can add a web-message function. 
+There are two communications channel paths between the host and the web view control.
+
+These are web server channels; and web view control based channels; those are only available when embedding the web view control.
+
+The web view exposes a function that can execute JavaScript; this we will call web-exec; it is a function call.
+
+Also the web view exposes a message interface for sending messages; this is a post message function call; where there is a message handler in the script.
+
+Here we discuss using these direct web view communications channels.
+
+To post messages; by exporting a function to scheme we can add a web-message function to our scripts.
 
 ```Scheme
 (define web-message
@@ -25,8 +35,8 @@ ptr scheme_post_message(const char* msg) {
 ```
 Not much work required there; we can now send messages to the event handler that processes API requests.
 
-The first thing to do is add a message to the scheme display function; so things arrive on the display; while 
-the function is evaluating and not afterwards.
+The first thing to do is add a message to the scheme display function; so things arrive on the display; _while _
+_the function is evaluating_ and not afterwards.
 
 API call 7 is from scheme to the browser.
 
@@ -48,7 +58,7 @@ Now the scheme display function can send this message
     (web-message (string-append "::api:7:" x))
     (set! transcript (cons x transcript))))
 ```
-The web message has been added to the transcript 0 function; so as well as keeping a transcript in total we send the latest displayed item to the transcript with a message.
+The web message has been added to the transcript 0 function; so as well as keeping a transcript summary; we can immediately send the latest displayed item to the transcript with a message.
 
 The whole transcript is still useful; when the browser changes view; the transcript can be restored.
 
@@ -56,9 +66,10 @@ If you have a function that displays a lot of text; this different behaviour bec
 
 ---
 ### Adding a web-eval function
-Now we have an post message function to send api calls to the JavaScript event handler; the question becomes why not use this to also execute our JavaScript commands.
 
-We have the web-exec function; discussed elsewhere; that function did block the browser event loop; lets add a new function as a message; and see what happens.
+Now we have an post message function to send api calls to the JavaScript event handler; the question becomes why not use this to also execute JavaScript commands.
+
+We have the web-exec function; discussed elsewhere; provided by the control; that function does block the browser event loop; lets add a new function to send as a message; and see what happens.
 
 In Scheme this is simply another message.
 
@@ -94,22 +105,14 @@ Testing it.
 ```
 To test I just replace web-exec with the new soft coded web-eval.
 
-And remarkably; the slow tree drawing is now fast; while the browser still does not die.
-It is odd how it runs; there is a burst of activity; a UI update; a burst of activity and so on; as if the requests are being handled in chunks.
-
-Previously with web-exec; before I added a function to keep the event loop running (which throttles and slows down the requests as a side effect) the web view control would hang and white out; if I sent 1000 draw line instructions.
-The web-eval function does not hang; with 1000, 10000 or apparently ever.
-
-So I can conclude that sending messages; and using eval like this is faster and better; as the event handler stays responsive by itself.
-
-I expect it would be possible to simulate the same behaviour in the web exec function; try to throttle every nth request or something like that; or run a timer and throttle every n ms; but why worry; this second approach already works well.
+And remarkably; the slow tree drawing (one line at a time function) is now fast; while the browser still does not die.
+It is odd how it runs; there is a burst of activity; a UI update; a burst of activity and so on; as if the requests are being handled in chunks.  This is a symptom that the event loop in the browser is still being clogged up; this is fine to send a hundred requests; but is not so good with a thousand.
 
 The two functions are slightly different; the browser is waiting for messages; whereas the other function does not need an event handler; and it also triggers a completion callback; you would need to code a message back with this approach.
 
-Interesting.
-
-In any event this is an interactivity improvement all around.
+Fortunately there is another more generic web server based solution for large volumes of messages that does not have the same problem; and that is a subscription to a server side event stream.
 ---
+
 
 
 
