@@ -52,7 +52,7 @@ On the web side there is such a thing as web workers that could be used; to run 
 
 #### The Web server
 
-The web server has been saving the day here; it still seems like _it should not be necessary_ to have a web server with an integrated web view control; exploring ways to replace it will web view functions will be interesting.
+The web server has been saving the day here; it still seems like _it should not be necessary_ to have a web server with an integrated web view control; exploring ways to replace it with web view functions will be interesting.
 
 Meanwhile it is very, very useful; so perhaps it does remain.
 
