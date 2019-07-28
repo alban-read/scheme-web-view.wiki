@@ -97,13 +97,76 @@ void eval_text(const char* cmd)
 
 ```
 ---
-This behaves the same as before; however it has the effect that scheme evaluations do not cause delays in the web control; and also makes repeated evaluations form a kind of queue.
+This behaves the same as before; however it has the effect that scheme evaluations do not cause delays in the web control; and also makes repeated evaluations form a kind of queue (based on waiting to obtain the scheme engine access.)
 
 It is easy to see the behaviour when you do repeated calls to the slow version of draw tree; the tree is drawn repeatedly while control keeps returning back to the web control; allowing you to invoke the function again.
 
 With multiple threads you need to think carefully about the lifetime of the command string.
 
 
+### Adding a queue and a thread to process it
+
+In the above example every call to evaluate creates a new thread.
+
+There was a kind of queue forming; as repeated requests wait for access to the scheme engine.
+
+It makes to sense to make that a more formal arrangement; and be specific about the queue of commands.
+
+Once a command queue is added; a single thread can be used; so a new thread is not created for each call.
+
+Instead a thread always run; the change is as follows.
+
+```C++
+
+
+std::deque<std::string> commands;
+
+...
+
+DWORD WINAPI  process_commands(LPVOID x)
+{
+	while (true) {
+		while (commands.empty())
+		{
+			Sleep(10);
+		}
+
+		std::string eval;
+		WaitForSingleObject(g_commands_mutex, INFINITE);
+
+		// otherwise process them
+		if (!commands.empty()) {
+
+			eval = commands.front();
+			commands.pop_front();
+		}
+		ReleaseMutex(g_commands_mutex);
+
+		WaitForSingleObject(g_script_mutex, INFINITE);
+		try {
+			CALL1("eval->string-post-back", Sstring(eval.c_str()));
+		}
+		catch (...) {
+
+		}
+		ReleaseMutex(g_script_mutex);
+		::Sleep(20);
+	}
+}
+
+void eval_text(const char* cmd)
+{
+	WaitForSingleObject(g_commands_mutex, INFINITE);
+	commands.emplace_back(cmd);
+	ReleaseMutex(g_commands_mutex);
+}
+
+
+
+```
+With this change:
+
+There is now a formal queue; that can be measured; and also pending requests can be cancelled.
 
 
 
