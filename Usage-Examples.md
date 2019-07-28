@@ -20,15 +20,15 @@ e.g.
 ;;
 ```
 
-Will display an input prompt; and later call back the function to save the results.
+Will display an input prompt; and later _call back the function to save the results._
 
 The optional call back name can be left blank as an empty string; if you don't care about catching the results.
 
 #### Limitations of web-exec
 
-- This function *forces the browser to execute a script*; and that does block the browsers own event loop.
-- The function includes a delay; but you should be wary when putting web exec statements into something like a dotimes loop.
-- The web execs are already throttled from running at an insane rate; there is a limit on how many calls you can send per second.
+- This function *forces the browser to execute a script*; this does block the browsers event loop.
+- The function is presently throttled; to reduce the risk of it killing the application.
+ 
 
 ### The sleep function
 
@@ -36,14 +36,13 @@ The optional call back name can be left blank as an empty string; if you don't c
 
 - This can be used in a scheme function to introduce a delay *that does not block the browser user interface thread*.
 - This *does not give up control of the scheme thread*.
-- When working with a web view control; you should avoid long running functions on either the scheme side; or the browser side; but if you do; and assuming you want to avoid the browser from becoming non-responsive; you can periodically sleep.   Assuming the browser is trying to talk to scheme; it could *still start to block*; since scheme itself i*s busy while sleeping*.
-- This will pause whatever scheme is doing for at least **ms** milliseconds; while keeping the event loop alive; this gives the browser back some time to redraw itself; while your scheme script runs.
+ 
 
 **yield** ms
 
 This function sleeps as above; and also releases the scheme thread lock; meaning that another scheme function *could then run*;however this is only relevant *if there is more than one thread in play*; which there is  not (yet.)
 
-Another way of thinking about yield; i*s that we are migrating the windows message loop around* in our program.
+Another way of thinking about yield; is that we are migrating the windows message loop around* in our program.
 
 ------
 
@@ -188,7 +187,12 @@ The slow drawing is a nice effect; but if you wanted speed; you could draw the o
 That displays the same tree pattern all at once; by sending one long command to the browser.
 
 
-Another way to speed this up is to modify draw-line.
+
+
+
+
+Another way to speed this up is to modify draw-line to use a different fucntion; web-eval.
+
 ```Scheme
 (define draw-line
   (lambda (x y x1 y1 w)
@@ -198,6 +202,9 @@ Another way to speed this up is to modify draw-line.
       (web-eval cmd ))))
 ```
 If you use web-eval rather than web-exec it will be much quicker; although chunkier.
+Web-eval is implemented as a message; that works best when sent over a web server event channel.
+
+
 
 One of the good things about drawings; is they do let you visually see the difference between different message channels.
 
@@ -224,6 +231,8 @@ One of the good things about drawings; is they do let you visually see the diffe
 ```
 
 This is an example of an un-scheme-like; imperative for loop; and a couple of simple output commands.  One nice thing about the **display** procedure is that it does attempt to display whatever object you give it.
+
+As a test; this is checking that display statements generate messages that arrive in the right order.
 
 The transcript presently collects up all the output; and also posts it to the control using a message; so the output starts to appear before the function finishes; a bit hard to spot here; but easy to test.
 
