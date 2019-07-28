@@ -168,7 +168,7 @@ With this change:
 
 There is now a formal queue; that can be measured; and also pending requests can be cancelled.
 
-
+[Cancellation of tasks](https://github.com/alban-read/scheme-web-view/wiki/Cancellation-of-long-running-tasks)
 
 
 
