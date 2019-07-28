@@ -1,6 +1,6 @@
 ### Challenges
 
-#### There are a few; but that sort of means there are also lots of opportunities.
+#### There are a few; that sort of means there are also - lots of opportunities.
 
 The three main components are the hosting C++ application; the scheme engine that it hosts; and the web view control that it hosts.
 
@@ -10,19 +10,30 @@ There is code for the UI written in JavaScript and HTML; there is the unmodified
 
 #### Threading
 
-The web view control and all callbacks run on the user interface thread; so that is a single thread.
+Our computers often have many CPUs and it is a good thing to be able to use them to complete work faster.
 
-The integrated scheme engine run in one thread at a time; potentially in a different background thread to the web view control.
+Firstly here are the main threads that are always running.
 
-The web view will only update; if we speak to it nicely from the UI thread; (like the rest of the Windows GUI).
-The scheme engine assumes it may be on another thread and posts messages back.
-The single threaded version of scheme is used; so only one thread is active in scheme at any time; under many circumstances calls to scheme will queue in the background.  The order of completion of processes is typically important.
+* A thread that runs the user interface including the interface to the web view control.
+* A thread that evaluates scheme expressions.
+* A thread that runs a web server; and sends messages to the browser from a message queue.
+* A thread that collects garbage; and tidies up message and command queues.
+* A thread that displays status.
+
+All of these threads do some work; which does mean that the overall program can use several CPUs assuming it is doing something active.  On idle it is very idle indeed.
+
+The integrated scheme engine only runs in one thread at a time; potentially in a different background thread to the web view control and the web server.
+
+The web view will only update itself; if we speak to it nicely from the UI thread; (a lot like the rest of the Windows GUI).
+The scheme engine assumes it may be on another thread to the UI; and posts messages back.
+The single threaded version of scheme is used; only one thread is active in scheme at any time; under many circumstances calls to scheme will queue up in the background.  
+The order of completion of processes is typically important.
 
 I can not get multi-threaded scheme to work at all yet.
 
 Simply swapping single threaded scheme for multi-threaded in this app causes a vast number of crashes; even if everything between the host and scheme is wrapped in activate and deactivate thread calls. 
 
-It is not clear to me that running multi-threaded scheme will bring many benefits; we still need to preserve the order of events; it would be useful for running background tasks; although these could be also implemented as separate processes; which might be less risky.
+It is not clear to me that running multi-threaded scheme _will bring many benefits_; we still need to preserve the order of events; it might be useful for running background tasks; although these could be also implemented as separate processes; which might be a lot less risky; even if it is a primitive approach to take.
 
 ### Calling into scheme 
 
