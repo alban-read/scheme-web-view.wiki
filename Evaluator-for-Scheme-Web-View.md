@@ -110,15 +110,13 @@ Now the browser need not wait for the results; they will arrive some time in the
 
 Notes:
 
-Although the request and response have been tightly bound like a regular function call; they don't need to be. It make sense that they are; as these are interactive session requests.
+Although the request and response have been tightly bound in this example like a regular function call; they don't need to be. __As long as the order of requests and responses is preserved__ they can be separated.
 
-A response could be sent later; the initial response might be something like '::ack:eval' instead of the actual response that could be computed in another thread.
+A response to a request can be sent later; this improves interactivity by freeing up the web view to process events rather than making it wait for the scheme engine.
 
-This is worth considering; as the scheme side could spin off longer running tasks in another thread; especially when the multithreaded version of scheme is working with this app; if it ever does.
+Sometimes the scheme side can spin off longer running tasks; imagine perhaps a database request.
 
-There is not much difference between these evaluate messages and the api calls.
-
-This might be changed over to become api:0 at some point if that makes sense.
+It makes sense to run the engine a separate thread; and to post messages back asynchronously.
 
 
 
