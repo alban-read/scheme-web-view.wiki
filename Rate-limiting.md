@@ -22,7 +22,12 @@ The latency is non existent; the web control needs time to do things; like redra
 Hammering the web control with messages; using any mechanism; deprives it of time to process its own updates; the symptoms are that the control whites out; stops responding and essentially; to all intents and purposes crashes and becomes unrecoverable and unusable; _that is not a good user experience_.
 
 To counter that; some rate limiting needs to be introduced.
+
 In the C++ code there are various places; where a delay that keeps the event loop active; is deliberately introduced.
+
+I do not want to slow the application down; I am only doing this to stop it dying; I want the message rate to be as high as possible.
+
+Using a queue approach is probably better; so any necessary rate limiting may use queues more in future.
 
 ----
 ## In scripts
@@ -40,12 +45,12 @@ In the C++ code there are various places; where a delay that keeps the event loo
 ```
 The sleep function; lets the scheme code; also adjust the time given to the event loop; between calls.
 
-It never occurred to me before than another thread; can pump a different threads event loop.
+It never occurred to me before than another thread; _can pump a different threads event loop_.
 
 It is unclear if that is a good idea; it reminds me of doidle in VB6.
 
 I have found that using web server; server side events; is better.
-Having the web view subscribe to an event stream; and sending messages down that; has kept the view responsive while allowing messages to be sent quickly.
+Having the web view subscribe to an event stream; and sending messages down that; has kept the view responsive while allowing messages to be sent very quickly.
 
 
 
