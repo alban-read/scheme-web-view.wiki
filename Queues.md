@@ -1,15 +1,17 @@
 ### Queues
 
-Using queues provides two benefits; the first is we have a count of the queue depth that is displayed and tells us how busy the scheme engine is.
+We have a scheme engine running scripts; and it is driving a web view control; these are two tasks; running at different speeds; adding a queue; allows the two tasks to not wait for each other; allowing each to run efficiently.
 
-The second is that a cancellation function can drain the queues; so operations can be cancelled.
+Using queues provides two other benefits; the first is we have a count of the queue depths; we can use that tells us how busy the scheme engine is or how busy the browser control is.
+
+The second is that a cancellation function can be provided to drain the queues; so pending operations can be cancelled.
 
 
 #### Evaluation queue
 
 There is a command queue; when the eval message is sent from the app; the text to evaluate is added to the queue of commands.
 
-If you issue commands; faster than they can complete; this queue will grow larger; this is the first number in brackets in the status displayed in the windows title bar. If it starts getting large; you know you need to go away; drink a nice cup of tea; and come back later, either that or stop pressing the return key so fast.
+If you issue commands faster than they can complete; this queue will grow larger; this is the first number in brackets in the status displayed in the windows title bar. If it starts getting large the scheme engine is busy.
 
  
 A thread is running that checks to see if there any commands to run; if there are pending commands; it runs one; and then checks again (only one command runs a time in the scheme engine.)
@@ -26,14 +28,10 @@ Rather than immediately sending them; these are added to the messages queue.
 
 A process monitors the message queue; and if messages are available sends them down the server side events channel.
 
-The postmessageasstring (web view specific) channel overwhelms the browser; so is not used presently.
+The size of the pending message queue; is the second number displayed in the title bar.
+If the message queue is larger; it means the browser control is busy; it is processing messages more slowly than scheme is creating them.
 
-The server events channel is more natural and does not crash the control even if hundreds of thousands of messages are sent across it. (I do have a fast computer; your mileage may vary) but the concept remains the same.  
-We can send lots of messages without the control dying.
-
-The size of the pending message queue; is the argument y in the display in the window title (x.y) and is typically the larger number.
-
-Note: I am not suggesting it is a _good idea_ to send tens of thousands of messages rapidly to the browser; the same effect can probably be achieved by running a more complicated function in the JavaScript; however I do think that it needs to be possible. The idea after all is to write code in scheme; and for that to use the web control.
+Note: I am not suggesting it is a _good idea_ to send tens of thousands of messages rapidly to the browser; the same effect can often be achieved by running a more complicated function in the JavaScript; however I do think that it needs to be possible. The idea after all is to _write code in scheme_; and for that scheme code to use the web control.
 
 Since the messages are in a queue in the C++ application; the message queue can be drained by the cancellation message.
 
