@@ -140,11 +140,31 @@ This check is a part of the standard scheme loops such as while
 
 It is called escape-pressed? because that is what you would normally do; pressing escape has no effect here.
 
-#### What does this mean.
+#### What does this mean for scheme scripts?
 
-If functions do run away; you can cancel them.
+If functions do run away; and you use the standard loops; you can cancel them with a reasonable chance of success.
 
-And if you write your own loop; remember to check if escape is pressed; otherwise it could run forever.
+When you write your own loop; remember to check _if escape is pressed_; otherwise it could run forever.
+
+In scheme it is normal to use recursion; where a loop is implemented by a tail call; unlike other languages we do not always or even typically use the loop functions. 
+
+Just be mindful that recursive functions always need a termination reason; and you need to consider making a check for cancellation also part of that clause.
+
+Overhead: checking for cancellation on every iteration is an overhead; it is a function call to C++ from scheme.
+If you have well bounded brief loops; you do not need to do this check.
+
+Potentially long running loops; are a very good candidate for adding a check.
+
+The only option when cancellation fails; is restarting the application.
+
+### Long running tasks in general
+
+Generally if you are writing an interactive application; long running tasks are not a good idea.
+
+### Plans (not yet implemented)
+Consider running background tasks in another process; there is no reason we can not spin up a sub process; and run another instance of the scheme interpreter; to perform some long running task; then add the results from that process to the message queue.
+
+
 
 ---
 
