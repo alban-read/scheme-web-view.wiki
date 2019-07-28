@@ -4,7 +4,7 @@
 
 The three main components are the hosting C++ application; the scheme engine that it hosts; and the web view control that it hosts.
 
-The host application opens a communications channel between the web view and the scheme engine.  There is also a local loop web server in the hosting application; to get the web view control up and running; and feed it content. 
+The host application opens a communications channel between the web view and the scheme engine.  There is also a local loop web server in the hosting application; to get the web view control up and running; feed it content; send it messages.
 
 There is code for the UI written in JavaScript and HTML; there is the unmodified binary scheme engine; and the small C++ host application.
 
@@ -50,6 +50,11 @@ It is interesting that the web control can spin up multiple windows; that may ev
 
 On the web side there is such a thing as web workers that could be used; to run long running tasks in parallel in the web view.
 
+#### The Web server
+
+The web server has been saving the day here; it still seems like _it should not be necessary_ to have a web server with an integrated web view control; exploring ways to replace it will web view functions will be interesting.
+
+Meanwhile it is very, very useful; so perhaps it does remain.
 
 #### Textual messages
 
