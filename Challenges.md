@@ -1,6 +1,6 @@
 ### Challenges
 
-#### There are a few
+#### There are a few; but that sort of means there are also lots of opportunities.
 
 The three main components are the hosting C++ application; the scheme engine that it hosts; and the web view control that it hosts.
 
@@ -12,19 +12,33 @@ There is code for the UI written in JavaScript and HTML; there is the unmodified
 
 The web view control and all callbacks run on the user interface thread; so that is a single thread.
 
-The scheme engine will run in one thread; but potentially a different background thread to the web view control.
+The integrated scheme engine run in one thread at a time; potentially in a different background thread to the web view control.
 
-The browser will only update; if we speak to it from the UI thread; (like the rest of the Windows GUI).
-The scheme engine assumes it may be on another thread and posts messages back via the windows message loop; which is ugly.
-The single threaded version of scheme is used; so only one thread is active in scheme at any time; under some circumstances calls to scheme will queue in the background.
+The web view will only update; if we speak to it nicely from the UI thread; (like the rest of the Windows GUI).
+The scheme engine assumes it may be on another thread and posts messages back.
+The single threaded version of scheme is used; so only one thread is active in scheme at any time; under many circumstances calls to scheme will queue in the background.  The order of completion of processes is typically important.
 
 I can not get multi-threaded scheme to work at all yet.
 
-Simply swapping single threaded scheme for multi-threaded in this app causes a vast number of crashes; even if everything between the host and scheme is wrapped in activate and deactivate thread calls.
+Simply swapping single threaded scheme for multi-threaded in this app causes a vast number of crashes; even if everything between the host and scheme is wrapped in activate and deactivate thread calls. 
 
-Scheme foreign callable; is a call by function pointer mechanism; again I am having trouble getting that to work at all; following the pattern of locking the scheme objects; sending the address to the host and having the host call it back; tends to result in a fatal crash; so for the moment; the calls to scheme are made by name; not by function pointer; and the values passed in have to be scheme objects; not strings.
+It is not clear to me that running multi-threaded scheme will bring many benefits; we still need to preserve the order of events; it would be useful for running background tasks; although these could be also implemented as separate processes; which might be less risky.
 
-It is interesting that the web control can spin up multiple windows; that may even (not sure) run in separate processes.  There is some potential concurrency there.
+### Calling into scheme 
+
+Scheme foreign callable; is a call by function pointer mechanism; again I am having trouble getting that to work at all; following the pattern of :- locking the scheme objects; sending the address to the host and having the host call it back; _tends to result in a fatal crash_; so for the moment; the calls to scheme are made by name; not by function pointer; and the values passed in have to be scheme objects; not strings.
+
+
+### concurrency and parallelism
+
+There is asynchronous messaging and event loop concurrency at play.
+
+There is some parallelism (using many CPUs); as scheme engine and web view; are in different threads; and both can work on the same problem.
+
+It is interesting that the web control can spin up multiple windows; that may even (not sure) run in separate processes.  
+
+On the web side there is such a thing as web workers that could be used; to run long running tasks in parallel in the web view.
+
 
 #### Textual messages
 
