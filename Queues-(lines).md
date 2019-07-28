@@ -26,9 +26,10 @@ Rather than immediately sending them; these are added to the messages queue.
 
 A process monitors the message queue; and if messages are available sends them down the server side events channel.
 
-The postmessageasstring channel overwhelms the browser; so is not used presently.
+The postmessageasstring (web view specific) channel overwhelms the browser; so is not used presently.
 
-The server events channel is more natural and does not crash the control even if hundreds of thousands of messages are sent across it. (I do have a fast computer; your mileage may vary) but the concept remains.  We can send lots of messages without the control dying.
+The server events channel is more natural and does not crash the control even if hundreds of thousands of messages are sent across it. (I do have a fast computer; your mileage may vary) but the concept remains the same.  
+We can send lots of messages without the control dying.
 
 The size of the pending message queue; is the argument y in the display in the window title (x.y) and is typically the larger number.
 
@@ -36,7 +37,11 @@ Note: I am not suggesting it is a _good idea_ to send tens of thousands of messa
 
 Since the messages are in a queue in the C++ application; the message queue can be drained by the cancellation message.
 
+### Preserve the order of messages
 
+We must preserve the order of messages; so messages and commands are added to the back of a queue; and taken from the front; if we do not preserve the order of messages; they will potentially be misinterpreted by the web view control.
+
+This is especially important as posting messages; means that requests and responses are not directly linked.
 
 
 
