@@ -13,7 +13,7 @@ _The Chez terminal; and the web view._
 
 ### Integrated documentation again
 
-[docs](![](https://github.com/alban-read/scheme-web-view/blob/master/assets/Documentation.png))
+![](https://github.com/alban-read/scheme-web-view/blob/master/assets/Documentation.png)
 
 You can run commands from the documentation.
 
