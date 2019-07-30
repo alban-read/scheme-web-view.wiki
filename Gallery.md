@@ -2,10 +2,11 @@
 
 ![](https://github.com/alban-read/scheme-web-view/blob/master/assets/fern.png)
 
-The fern can be run from the documentation view.
+_The fern can be run from the documentation view._
+
 ---
 ### Chez Scheme terminal and Web View
 
 ![](https://github.com/alban-read/scheme-web-view/blob/master/assets/chezui.png)
 
-The Chez terminal; and the web view.
+_The Chez terminal; and the web view._
