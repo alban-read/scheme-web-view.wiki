@@ -1,3 +1,13 @@
+### Buttons
+
+![](https://github.com/alban-read/scheme-web-view/blob/master/assets/buttons.png)
+
+The buttons (zoomed in); these are language guide; run script; refresh page; stop script; navigate to topic; docs view.
+Run will run the script in the evaluator pane; or if text in the documentation is selected; run that.
+The numbers (0.0) in the title bar; are the queue; 
+---
+
+
 ### Draw a Fern in the web view canvas
 
 ![](https://github.com/alban-read/scheme-web-view/blob/master/assets/fern.png)
