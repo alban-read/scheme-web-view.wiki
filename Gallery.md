@@ -1,6 +1,6 @@
 ### Draw a Fern in the web view canvas
 
-[fern](https://github.com/alban-read/scheme-web-view/blob/master/assets/fern.png)
+![](https://github.com/alban-read/scheme-web-view/blob/master/assets/fern.png)
 
 The fern can be run from the documentation view.
 ---
