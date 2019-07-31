@@ -55,5 +55,7 @@ I varies enough that it is its own project.
 
 The native version is a lot harder to change; being a lot of C++; the web view control is malleable.
 
-The same idea is shown here; workspace panes and an image viewer. The text panes are scintilla.
+The same idea is shown here; workspace panes and an image viewer. The text panes in the native version are scintilla.
+
+
 ---
