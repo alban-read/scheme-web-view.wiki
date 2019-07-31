@@ -27,20 +27,28 @@ _The fern can be run from the documentation view._
 
 _The Chez terminal; and the web view._
 
+Chez Scheme is a very nice terminal experience; as that goes.
+
+---
+
 ### Integrated documentation again
 
 ![](https://github.com/alban-read/scheme-web-view/blob/master/assets/Documentation.png)
 
-You can run commands from the documentation.
+You can run commands from the documentation; select them and use the run button
+
+---
 
 ### Web View control; with web server version in foreground; similar but different.
 
 ![](https://github.com/alban-read/scheme-web-view/blob/master/assets/serverandcontrol.PNG)
 
+---
+
 ### Web View control; with native version in foreground; wildly different.
 
 ![](https://github.com/alban-read/scheme-web-view/blob/master/assets/WebViewAndNative.png)
 
-The native version is a lot harder to change; the web view control is malleable.
+The native version is a lot harder to change; being a lot of C++; the web view control is malleable.
 
-
+---
