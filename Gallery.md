@@ -43,6 +43,10 @@ You can run commands from the documentation; select them and use the run button
 
 ![](https://github.com/alban-read/scheme-web-view/blob/master/assets/serverandcontrol.PNG)
 
+The web server version has no integrated control; you just use modern edge or chrome.
+
+I varies enough that it is its own project.
+
 ---
 
 ### Web View control; with native version in foreground; wildly different.
@@ -51,4 +55,5 @@ You can run commands from the documentation; select them and use the run button
 
 The native version is a lot harder to change; being a lot of C++; the web view control is malleable.
 
+The same idea is shown here; workspace panes and an image viewer. The text panes are scintilla.
 ---
