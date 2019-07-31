@@ -30,4 +30,8 @@ _The Chez terminal; and the web view._
 
 You can run commands from the documentation.
 
+### Web View control; with web server version in foreground; similar but different.
+
+![](https://github.com/alban-read/scheme-web-view/blob/master/assets/serverandcontrol.PNG)
+
 
