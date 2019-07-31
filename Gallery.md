@@ -34,4 +34,10 @@ You can run commands from the documentation.
 
 ![](https://github.com/alban-read/scheme-web-view/blob/master/assets/serverandcontrol.PNG)
 
+### Web View control; with native version in foreground; wildly different.
+
+![](https://github.com/alban-read/scheme-web-view/blob/master/assets/WebViewAndNative.png)
+
+The native version is a lot harder to change; the web view control is malleable.
+
 
