@@ -43,9 +43,9 @@ You can run commands from the documentation; select them and use the run button
 
 ![](https://github.com/alban-read/scheme-web-view/blob/master/assets/serverandcontrol.PNG)
 
-The web server version has no integrated control; you just use modern edge or chrome.
+The web server version has no integrated control; you just use modern edge or chrome; including nwjs.
 
-I varies enough that it is its own project.
+This varies enough from the windows 10 control version; that it is its own project.
 
 ---
 
